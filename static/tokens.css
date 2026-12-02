@@ -1,0 +1,86 @@
+/* 안심리듬 이음 디자인 토큰(웹판·모바일판 공용). 색·글꼴·간격 값은 이 파일에서만 정한다.
+   기획서와 같은 말씨: 흰 바탕과 모래빛 면, 초록 한 색, 평소와 다름은 옅은 적갈색.
+   의미색은 띠·점·글자에만 얇게 쓰고 넓은 면은 아주 옅은 바탕(-wash)만 깐다. */
+
+@font-face{font-family:"Radar Sans";src:url('./fonts/RadarSans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Radar Sans";src:url('./fonts/RadarSans-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Radar Sans";src:url('./fonts/RadarSans-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Radar Sans";src:url('./fonts/RadarSans-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --font:"Radar Sans",sans-serif;
+  --w-regular:400;--w-medium:500;--w-semi:600;--w-bold:700;
+  --t-2xs:12px;--t-xs:13px;--t-sm:14px;--t-md:15px;--t-lg:17px;--t-xl:19px;--t-2xl:24px;--t-3xl:30px;--t-num:34px;
+  --lh:1.55;--lh-tight:1.25;
+
+  /* 바탕과 글자 */
+  --bg:#f7f6f2;--surface:#ffffff;--surface-2:#fbfaf7;--sand:#f3f1ea;--sand-2:#ebe8df;
+  --ink:#1d2420;--ink-2:#3f4944;--muted:#5f6863;--faint:#a0a7a2;--on-dark:#ffffff;
+  --line:#e6e2d8;--line-2:#d8d3c6;--hair:#efece4;
+
+  /* 기본 초록 */
+  --green:#1f5f46;--green-2:#2f7a5b;--green-3:#5f9c7e;--green-soft:#e4eee8;--green-wash:#f1f6f3;
+
+  /* 확인 카드 의미색: accent(띠·점) · ink(작은 글자) · soft(칩) · wash(넓은 면) · strong(긴급 단추·알림 채움, 흰 글자)
+     긴급은 2026-11-02 멘토링(「눈에 딱 보이게 · 볼드 · 빨간색」)에 따라 적갈색에서 빨강으로 옮겼다. 평소와 다름(--diff)은 적갈색 그대로. */
+  --red:#c8372d;--red-ink:#9c2016;--red-soft:#f8ddd8;--red-wash:#fdf2f0;--red-strong:#b3271d;
+  --yellow:#c99a2a;--yellow-ink:#7a5809;--yellow-soft:#f5ecd2;--yellow-wash:#fdfaf1;
+  --gray:#7d8995;--gray-ink:#4d5965;--gray-soft:#e7ebee;--gray-wash:#f6f7f8;
+
+  /* 그림 */
+  --band:#e9e5d9;--band-edge:#d6d0c1;--median:#a79f8c;--today:#1f5f46;--diff:#c0573a;
+  --unk-bg:#eef2f5;--unk-line:#b9c4cf;--now:#1d2420;
+  /* 활동 단계 0 → 9(분 단위 평균) */
+  --heat-0:#f4f2ec;--heat-1:#e3ece5;--heat-2:#c9dccf;--heat-3:#a3c6b1;--heat-4:#76a990;--heat-5:#4c8a6d;--heat-6:#2d6c52;
+  /* 집 안 구역 */
+  --z-B:#cfd8e6;--z-L:#d5e5d9;--z-K:#efd9b8;--z-T:#c6e0e3;--z-E:#e5d3e2;--z-out:#ffffff;
+
+  /* 간격·모서리·그림자·움직임 */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;--s8:40px;--s9:56px;
+  --radius:12px;--radius-sm:8px;--radius-xs:5px;
+  --shadow-1:0 1px 2px #1d24200a,0 0 0 1px #1d24200d;
+  --shadow-2:0 2px 6px -2px #1d242014,0 12px 28px -14px #1d242029,0 0 0 1px #1d24200f;
+  --ease:cubic-bezier(.22,.8,.24,1);--ease-out:cubic-bezier(.16,1,.3,1);
+  /* 움직임: 감속 곡선은 --ease-out 하나(되풀이 깜빡임만 --ease). 길이 — 빠름 120 · 기본 200 · 칸·패널 360 · 그림 그리기 900.
+     지연 — 펼침 40 · 접힘 120 · 글 70 · 차례 등장 간격 60. 움직임 줄이기 설정이면 아래에서 모두 0 */
+  --dur-fast:120ms;--dur:200ms;--dur-slow:360ms;--dur-draw:900ms;
+  --delay-in:40ms;--delay-out:120ms;--delay-label:70ms;--stagger:60ms;
+
+  /* 배치(웹판) */
+  --rail:64px;--top:64px;--queue:328px;--content-max:1720px;
+
+  /* 채운 색 위 글자 · 겹침 · 그림자 색(어두운 화면은 아래 블록에서 바꾼다)
+     --on-dark: 초록·잉크 채움 위 글자 / --on-red: 빨강 채움 위 글자(두 화면 모두 흰색) / --red-hover: 빨강 채움 단추의 마우스 올림 바탕 */
+  --on-red:#ffffff;--red-hover:#9c2016;--red-clear:#c8372d00;
+  --veil:#ffffff80;--stripe:#ffffff99;--chip-on-red:#ffffff2e;--backdrop:#1d242059;
+  --shadow-red:#9c201670;--shadow-up:#1d242040;
+  color-scheme:light;
+}
+
+/* 어두운 화면: 초록 기운이 도는 따뜻한 어둠(순검정 바탕 · 순백 글자 없음). 초록은 밝은 색으로 바뀌어 글자로도, 어두운 글자를 얹는 채움으로도 쓴다.
+   화면에만 적용(@media screen) — 인쇄는 늘 밝은 화면 값으로 나온다. */
+@media screen{
+  :root[data-theme=dark]{
+    color-scheme:dark;
+    --bg:#141816;--surface:#1b201e;--surface-2:#1f2523;--sand:#252b28;--sand-2:#2e3531;
+    --ink:#e6eae7;--ink-2:#c0c8c3;--muted:#8e9993;--faint:#69736e;--on-dark:#0e1512;
+    --line:#2c3330;--line-2:#3a423e;--hair:#232927;
+    --green:#62c19b;--green-2:#7bd0ad;--green-3:#4d9475;--green-soft:#1f3a2f;--green-wash:#18261f;
+    --red:#e5574b;--red-ink:#ff9a8f;--red-soft:#4a2320;--red-wash:#2a1b19;--red-strong:#c9392f;
+    --yellow:#d9aa3a;--yellow-ink:#ecc463;--yellow-soft:#3d3318;--yellow-wash:#27221a;
+    --gray:#8b97a3;--gray-ink:#b4bec8;--gray-soft:#2a3036;--gray-wash:#20252a;
+    --band:#2f3632;--band-edge:#3d4540;--median:#7d776a;--today:#62c19b;--diff:#d9785c;
+    --unk-bg:#232a30;--unk-line:#45525e;--now:#e6eae7;
+    --heat-0:#1f2422;--heat-1:#22332b;--heat-2:#2a4636;--heat-3:#335d47;--heat-4:#3f7b5e;--heat-5:#559f7d;--heat-6:#74c79f;
+    --z-B:#3a4660;--z-L:#37503f;--z-K:#5e4c2c;--z-T:#2f5357;--z-E:#56405a;--z-out:#1b201e;
+    --on-red:#ffffff;--red-hover:#d03f35;--red-clear:#e5574b00;
+    --veil:#ffffff12;--stripe:#ffffff1f;--chip-on-red:#ffffff2e;--backdrop:#070908b8;
+    --shadow-red:#00000099;--shadow-up:#00000080;
+    --shadow-1:0 1px 2px #00000040,0 0 0 1px #ffffff0a;
+    --shadow-2:0 2px 6px -2px #00000059,0 12px 28px -14px #0000008c,0 0 0 1px #ffffff0d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  :root{--dur-fast:0ms;--dur:0ms;--dur-slow:0ms;--dur-draw:0ms;--delay-in:0ms;--delay-out:0ms;--delay-label:0ms;--stagger:0ms}
+}

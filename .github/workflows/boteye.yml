@@ -1,0 +1,35 @@
+name: BotEye AI Crawler Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  boteye:
+    name: Verify Non-JS Reachability & Grounded JSON-LD
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run BotEye Deterministic AI Crawler Gate
+        uses: wndi1130-dot/boteye/action@main
+        with:
+          target: ./static/index.html
+          expect: |
+            안심리듬 이음
+            합성 가구
+            100
+            90
+            카메라 없이 읽는 1인 어르신 가구의 하루 리듬
+          min-bvr: "0.85"
+          max-script-ratio: "0.85"
+          sarif-out: boteye.sarif
+
+      - name: Verify llms.txt & static data files
+        shell: bash
+        run: |
+          test -s ./static/llms.txt
+          test -s ./static/robots.txt
+          test -s ./static/static-data/state.json
+          test -s ./boteye.sarif

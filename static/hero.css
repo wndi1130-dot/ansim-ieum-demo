@@ -1,0 +1,120 @@
+/* 첫 화면 한눈 그림(design2-B). 색·글자·둥글기·시간 곡선은 tokens.css 값만 쓴다. */
+/* 기본 모양 = 포스터(4박: 모두 보임, 확인 중). 움직임은 한 바퀴(--hero-loop) 동안 숨은 상태에서 시작해 포스터로 모인다. */
+/* 박자(12초 한 바퀴): 0.4~4.8초 센서 넷 차례로 켜짐 + 오늘 선 / 4.7~5.4초 붉은 창 / 5.5~6.2초 확인 카드 / 6.5~7.2초 손끝 원이 단추에 닿아 누름 / 7.4~8.2초 확인 중 / 11.4~12초 흐려지며 처음으로 */
+
+/* 첫 화면 구성: 넓은 화면에서는 글(왼쪽)과 그림(오른쪽 560)을 아랫줄 위 공간 한가운데에 둔다 */
+.lede{text-wrap:balance}
+@media (min-width: 1101px){
+  /* 글·그림·아랫줄을 한 덩어리로 화면 가운데에 둔다(아랫줄을 바닥에 붙이면 큰 화면에서 가운데가 빈다) */
+  .login:not(.mlogin){grid-template-columns:minmax(0,1fr) minmax(0,560px);grid-template-rows:auto auto;align-content:center;column-gap:72px;row-gap:56px;align-items:center}
+}
+.login:not(.mlogin) .hero{width:100%;max-width:560px}
+/* 넓은 화면(1280 이상): 제목과 그림을 한 단계 키워 화면을 채운다 */
+@media (min-width: 1280px){
+  .login:not(.mlogin){grid-template-columns:minmax(0,1fr) minmax(0,640px);max-width:1320px;column-gap:80px}
+  .login:not(.mlogin) .hero{max-width:640px}
+  .login:not(.mlogin) .login-hero .wordmark{font-size:72px;margin:12px 0 22px}
+  .login:not(.mlogin) .lede{max-width:520px}
+  .login:not(.mlogin) #login-form{margin:34px 0 40px}
+  .login:not(.mlogin) .facts{gap:44px}
+  .login:not(.mlogin) .facts dd{font-size:40px}
+}
+
+.hero{--hero-loop:12s;display:flex;flex-direction:column;gap:20px;min-width:0;margin:0}
+.hero-stage{display:flex;flex-direction:column}
+.hero-panel{padding:16px 18px 34px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-2)}
+.hp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:10px;font-size:var(--t-sm);color:var(--muted)}
+.hp-head strong{font-size:var(--t-lg);font-weight:700;color:var(--ink)}
+.hp-sense{display:flex;gap:4px;margin-left:4px}
+.hp-sense>span{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px 0 5px;border:1px solid var(--hair);border-radius:var(--radius-sm);background:var(--surface);font-size:var(--t-2xs);color:var(--muted)}
+.hp-sense svg{flex:none;width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.hp-keys{display:flex;gap:12px;margin-left:auto;font-size:var(--t-2xs)}
+.hp-keys span{display:inline-flex;align-items:center;gap:5px}
+.hk-line{width:14px;height:2px;border-radius:1px;background:var(--today)}
+.hk-band{width:14px;height:9px;border-radius:2px;background:var(--band)}
+.hp-chart{display:block;width:100%;height:auto;overflow:visible}
+.h-grid{fill:none;stroke:var(--hair);stroke-width:1;vector-effect:non-scaling-stroke}
+.h-base{fill:none;stroke:var(--line-2);stroke-width:1;vector-effect:non-scaling-stroke}
+.h-band{fill:var(--band)}
+.h-win rect{fill:var(--red-soft);opacity:.8}
+.h-cap{fill:none;stroke:var(--red);stroke-width:2}
+.h-line{fill:none;stroke:var(--today);stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.h-dot{fill:var(--today);stroke:var(--surface);stroke-width:2;transform-box:fill-box;transform-origin:center}
+.hp-axis{display:flex;justify-content:space-between;margin-top:6px;font-size:var(--t-2xs);color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* 확인 카드: 그래프 판의 오른쪽 아래 모서리에 걸친 위성. 판의 아래 여백(축 글자 밑)에만 겹쳐 축 글자·붉은 창을 가리지 않는다. */
+.hero-alert{position:relative;align-self:flex-end;width:288px;margin:-24px -24px 0 0;display:flex;flex-direction:column;gap:3px;padding:12px 14px 12px 18px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-2);transform-origin:50% 0}
+.hero-alert::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green)}
+.ha-top{display:flex;align-items:center;justify-content:space-between;font-size:var(--t-2xs);color:var(--muted)}
+.ha-flag{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--red-ink)}
+.ha-flag .ico{width:10px;height:10px;fill:var(--red)}
+.ha-title{font-size:var(--t-md);font-weight:700;color:var(--ink)}
+.ha-why{font-size:var(--t-xs);color:var(--ink-2)}
+.ha-act{display:grid;margin-top:8px}
+.ha-act>*{grid-area:1/1}
+.ha-btn{display:flex;align-items:center;justify-content:center;height:34px;border-radius:var(--radius-sm);background:var(--red-strong);font-size:var(--t-sm);font-weight:700;color:var(--on-red,var(--on-dark));opacity:0}
+.ha-calm{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:var(--radius-sm);background:var(--green-wash);font-size:var(--t-sm);font-weight:600;color:var(--green)}
+.ha-calm .ico{flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--green);fill:none;stroke:var(--on-dark);stroke-width:1.8}
+/* 손끝 원: 「지금 확인」 위에 내려앉아 누르고 퍼지며 사라진다(누름의 원인). 포스터에서는 안 보임. */
+.ha-touch{place-self:center;width:30px;height:30px;border:2px solid var(--on-red,var(--on-dark));border-radius:50%;background:var(--on-red,var(--on-dark));opacity:0;pointer-events:none;transform:translate(16px,3px)}
+
+/* 네 단계: 포스터에서는 1~3 끝남, 4 지금 */
+.hero-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.hero-steps li{display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--t-xs);font-weight:500;color:var(--ink-2)}
+.hs-no{flex:none;display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--green-soft);border-radius:50%;background:var(--green-soft);font-size:var(--t-2xs);font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.hero-steps li:last-child{color:var(--ink)}
+.hero-steps li:last-child .hs-no{border-color:var(--green);background:var(--green);color:var(--on-dark)}
+
+/* 휴대폰: 그림은 시작 단추 바로 아래(숫자 넷 위), 센서 넷은 제목 아래 둘째 줄, 카드는 그래프 아래에 겹쳐 붙고 단계는 두 줄 */
+.mlogin .hero{margin:0 0 26px}
+.mlogin .hp-sense{order:3;width:100%;margin:0}
+.mlogin .hero-alert{width:auto;max-width:300px;margin:-24px 8px 0 auto}
+.mlogin .hero-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}
+
+/* 움직임: 모두 같은 한 바퀴, 지연 없음(시점은 키프레임 % 로 정한다). 움직임 줄이기 설정이면 포스터 그대로. */
+@media (prefers-reduced-motion: no-preference){
+  .hero .h-line{animation:hero-draw var(--hero-loop) linear infinite}
+  .hero .h-dot{animation:hero-dot var(--hero-loop) var(--ease-out) infinite}
+  .hero .h-win{animation:hero-win var(--hero-loop) var(--ease) infinite}
+  .hero .hero-alert{animation:hero-card var(--hero-loop) var(--ease-out) infinite}
+  .hero .hero-alert::before{animation:hero-bar var(--hero-loop) var(--ease) infinite}
+  .hero .ha-btn{animation:hero-btn var(--hero-loop) var(--ease) infinite}
+  .hero .ha-calm{animation:hero-calm var(--hero-loop) var(--ease-out) infinite}
+  .hero .ha-touch{animation:hero-touch var(--hero-loop) var(--ease) infinite}
+  .hero .hp-sense>span{animation-duration:var(--hero-loop);animation-timing-function:var(--ease);animation-iteration-count:infinite}
+  .hero .hp-sense>span:nth-child(1){animation-name:hero-s1}
+  .hero .hp-sense>span:nth-child(2){animation-name:hero-s2}
+  .hero .hp-sense>span:nth-child(3){animation-name:hero-s3}
+  .hero .hp-sense>span:nth-child(4){animation-name:hero-s4}
+  .hero .hero-steps li .hs-no,.hero .hero-steps li{animation-duration:var(--hero-loop);animation-timing-function:var(--ease);animation-iteration-count:infinite}
+  .hero .hero-steps li:nth-child(1) .hs-no{animation-name:hero-n1}
+  .hero .hero-steps li:nth-child(2) .hs-no{animation-name:hero-n2}
+  .hero .hero-steps li:nth-child(3) .hs-no{animation-name:hero-n3}
+  .hero .hero-steps li:nth-child(4) .hs-no{animation-name:hero-n4}
+  .hero .hero-steps li:nth-child(1){animation-name:hero-l1}
+  .hero .hero-steps li:nth-child(2){animation-name:hero-l2}
+  .hero .hero-steps li:nth-child(3){animation-name:hero-l3}
+  .hero .hero-steps li:nth-child(4){animation-name:hero-l4}
+}
+@keyframes hero-draw{0%,3%{stroke-dashoffset:1;opacity:1}40%{stroke-dashoffset:0;opacity:1}95%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes hero-dot{0%,39%{opacity:0;transform:scale(.3)}43%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes hero-win{0%,39%{opacity:0}45%,95%{opacity:1}100%{opacity:0}}
+@keyframes hero-card{0%,46%{opacity:0;transform:translateY(16px) scale(.97);background-color:var(--red-wash);border-color:var(--red-soft)}52%{opacity:1;transform:none}62%{background-color:var(--red-wash);border-color:var(--red-soft)}67%,95%{opacity:1;transform:none;background-color:var(--surface);border-color:var(--line)}100%{opacity:0;transform:translateY(6px);background-color:var(--surface);border-color:var(--line)}}
+@keyframes hero-bar{0%,62%{background-color:var(--red)}67%,100%{background-color:var(--green)}}
+@keyframes hero-btn{0%,58%{opacity:1;transform:none;background-color:var(--red-strong)}60%{opacity:1;transform:scale(.95);background-color:var(--red-hover,var(--red-strong))}62%{opacity:1;transform:none;background-color:var(--red-hover,var(--red-strong))}66%,100%{opacity:0;transform:none;background-color:var(--red-hover,var(--red-strong))}}
+@keyframes hero-calm{0%,63%{opacity:0;transform:translateY(6px)}68%,100%{opacity:1;transform:none}}
+@keyframes hero-touch{0%,54%{opacity:0;transform:translate(16px,3px) scale(1.6)}57.5%{opacity:.45;transform:translate(16px,3px) scale(1)}60%{opacity:.6;transform:translate(16px,3px) scale(.78)}64%,100%{opacity:0;transform:translate(16px,3px) scale(1.7)}}
+/* 센서 넷: 1박 동안 하나씩 켜지고(초록) 2박 앞에서 조용히 꺼진다. 포스터에서는 조용함. */
+@keyframes hero-s1{0%,3%,44%,100%{color:var(--muted);border-color:var(--hair);background-color:var(--surface)}5%,40%{color:var(--green);border-color:var(--green-soft);background-color:var(--green-wash)}}
+@keyframes hero-s2{0%,10%,44%,100%{color:var(--muted);border-color:var(--hair);background-color:var(--surface)}12%,40%{color:var(--green);border-color:var(--green-soft);background-color:var(--green-wash)}}
+@keyframes hero-s3{0%,17%,44%,100%{color:var(--muted);border-color:var(--hair);background-color:var(--surface)}19%,40%{color:var(--green);border-color:var(--green-soft);background-color:var(--green-wash)}}
+@keyframes hero-s4{0%,24%,44%,100%{color:var(--muted);border-color:var(--hair);background-color:var(--surface)}26%,40%{color:var(--green);border-color:var(--green-soft);background-color:var(--green-wash)}}
+/* 단계 번호: 지금(초록) · 끝남(옅은 초록) · 아직(빈 칸) */
+@keyframes hero-n1{0%,19%{background-color:var(--green);border-color:var(--green);color:var(--on-dark)}22%,95%{background-color:var(--green-soft);border-color:var(--green-soft);color:var(--green)}100%{background-color:var(--green);border-color:var(--green);color:var(--on-dark)}}
+@keyframes hero-n2{0%,19%{background-color:var(--surface);border-color:var(--line-2);color:var(--muted)}22%,44%{background-color:var(--green);border-color:var(--green);color:var(--on-dark)}47%,95%{background-color:var(--green-soft);border-color:var(--green-soft);color:var(--green)}100%{background-color:var(--surface);border-color:var(--line-2);color:var(--muted)}}
+@keyframes hero-n3{0%,44%{background-color:var(--surface);border-color:var(--line-2);color:var(--muted)}47%,61%{background-color:var(--green);border-color:var(--green);color:var(--on-dark)}64%,95%{background-color:var(--green-soft);border-color:var(--green-soft);color:var(--green)}100%{background-color:var(--surface);border-color:var(--line-2);color:var(--muted)}}
+@keyframes hero-n4{0%,61%{background-color:var(--surface);border-color:var(--line-2);color:var(--muted)}64%,95%{background-color:var(--green);border-color:var(--green);color:var(--on-dark)}100%{background-color:var(--surface);border-color:var(--line-2);color:var(--muted)}}
+@keyframes hero-l1{0%,19%{color:var(--ink)}22%,95%{color:var(--ink-2)}100%{color:var(--ink)}}
+@keyframes hero-l2{0%,19%{color:var(--muted)}22%,44%{color:var(--ink)}47%,95%{color:var(--ink-2)}100%{color:var(--muted)}}
+@keyframes hero-l3{0%,44%{color:var(--muted)}47%,61%{color:var(--ink)}64%,95%{color:var(--ink-2)}100%{color:var(--muted)}}
+@keyframes hero-l4{0%,61%{color:var(--muted)}64%,95%{color:var(--ink)}100%{color:var(--muted)}}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ansim-mode" content="static">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="description" content="카메라 없이 읽는 1인 어르신 가구의 하루 리듬 · 평소와 다른 순간만 담당자 확인 (합성 100가구 · 90일 시나리오 · GitHub Pages 정적 시연)">
+  <link rel="canonical" href="https://wndi1130-dot.github.io/ansim-ieum-demo/">
+  <link rel="describedby" type="text/markdown" href="./llms.txt">
+  <title>안심리듬 이음 · 담당자 콘솔</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="./fonts/RadarSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/RadarSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./vendor/anatomy/iso.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./hack1.css">
+  <link rel="stylesheet" href="./hero.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://wndi1130-dot.github.io/ansim-ieum-demo/#author",
+        "name": "wndi1130-dot",
+        "url": "https://github.com/wndi1130-dot"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://wndi1130-dot.github.io/ansim-ieum-demo/#website",
+        "name": "안심리듬 이음",
+        "url": "https://wndi1130-dot.github.io/ansim-ieum-demo/",
+        "publisher": {"@id": "https://wndi1130-dot.github.io/ansim-ieum-demo/#author"}
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://wndi1130-dot.github.io/ansim-ieum-demo/#app",
+        "name": "안심리듬 이음",
+        "headline": "안심리듬 이음",
+        "description": "카메라 없이 읽는 1인 어르신 가구의 하루 리듬 · 평소와 다른 순간만 담당자 확인",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web",
+        "url": "https://wndi1130-dot.github.io/ansim-ieum-demo/",
+        "author": {"@id": "https://wndi1130-dot.github.io/ansim-ieum-demo/#author"},
+        "isPartOf": {"@id": "https://wndi1130-dot.github.io/ansim-ieum-demo/#website"}
+      }
+    ]
+  }
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="web">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <div class="demo-banner" role="note"><span class="dot" aria-hidden="true"></span>시연용 합성 데이터</div>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="어두운 화면" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tt-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path><g class="tt-sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"></path></g></svg></button>
+  <section id="alarm" class="alarm" aria-live="assertive" aria-label="긴급 알림" hidden></section>
+  <svg class="defs" aria-hidden="true" focusable="false"><defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-bg" width="4" height="4"></rect><line class="hatch-line" x1="0" y1="0" x2="0" y2="4"></line></pattern></defs></svg>
+  <div id="app">
+    <main class="login" id="main">
+      <section class="login-hero">
+        <p class="eyebrow">담당자 1명 · 합성 100가구 · 90일 시연</p>
+        <h1 class="wordmark">안심리듬 이음</h1>
+        <p class="lede">카메라 없이 읽는 1인 어르신 가구의 하루 리듬 · 평소와 다른 순간만 담당자 확인</p>
+        <form id="login-form"><button type="submit" class="primary big">담당자 데모로 시작<span aria-hidden="true">→</span></button></form>
+        <dl class="facts">
+          <div><dt>합성 가구</dt><dd class="num">100</dd></div>
+          <div><dt>일 시나리오</dt><dd class="num">90</dd></div>
+          <div><dt>생활 결</dt><dd class="num">13</dd></div>
+          <div><dt>실제 연락·출동</dt><dd class="num">0</dd></div>
+        </dl>
+        <p class="eyebrow"><a href="https://github.com/wndi1130-dot">wndi1130-dot</a> · <a href="./llms.txt">llms.txt</a> · <a href="./m/">모바일판</a></p>
+      </section>
+      <p class="login-foot">카메라·실제 개인정보·24시간 관제 없음 · 모든 연락·조치 모의, 실제 연결 없음 · 외로움·우울 개선 보장 아님</p>
+    </main>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>

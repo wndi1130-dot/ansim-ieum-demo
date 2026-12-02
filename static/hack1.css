@@ -1,0 +1,142 @@
+/* 기존 Radar Sans·색 토큰을 공유하는 기술 시연. */
+.lab-page{max-width:1600px;min-width:0}
+.lab-page h2{font-size:var(--t-lg);line-height:1.4}
+.lab-page h3{font-size:var(--t-md)}
+.lab-page code,.lab-page pre{font:inherit;font-size:var(--t-xs);overflow-wrap:anywhere;white-space:pre-wrap}
+.lab-page pre{padding:12px;background:var(--sand);border-radius:8px}
+.lab-page input,.lab-page select{max-width:100%;min-width:0;min-height:44px}
+.lab-house{display:grid;gap:6px;max-width:340px;font-size:var(--t-sm)}
+.lab-tabs{display:flex;gap:6px;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.lab-tabs button{flex:1;max-width:230px;min-height:44px}
+.lab-tabs [aria-selected=true]{color:var(--green);border-color:var(--green);background:var(--green-soft);font-weight:700}
+.lab-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:14px 0;min-width:0}
+.lab-panel>.hint,.lab-panel>p{margin-top:8px}
+.lab-section-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:14px}
+.lab-notice{font-size:var(--t-sm);padding:10px 14px;border-left:3px solid var(--green);background:var(--green-wash);color:var(--ink-2)}
+.lab-preview{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:20px 24px;background:var(--green-wash);border:1px solid var(--green-soft);border-radius:var(--radius);margin:14px 0}
+.lab-preview strong#lab-count{font-size:var(--t-num);line-height:1.2;margin-right:18px;color:var(--green)}
+.lab-preview #lab-count small{font-size:var(--t-md);margin-left:4px}
+.lab-preview .hint{width:100%}
+.lab-color-count{display:flex;gap:10px;align-items:center}
+.lab-delta{font-size:var(--t-md);font-weight:600}
+.lab-presets{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.lab-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+.lab-field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:var(--t-sm)}
+.lab-field>span{font-weight:600}
+.lab-field small{font-weight:400;font-size:var(--t-xs);color:var(--muted)}
+.lab-field span small{display:block}
+.lab-global summary,.lab-audit summary,.lab-page details>summary{cursor:pointer;min-height:36px;padding:7px 0;font-size:var(--t-sm)}
+.lab-device-title{margin:24px 0 12px}
+.lab-devices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lab-devices fieldset{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0;margin:0}
+.lab-devices legend{font-weight:700;font-size:var(--t-sm);padding:0 5px;overflow-wrap:anywhere}
+.lab-devices fieldset>.tag{display:inline-block;margin-bottom:10px}
+.lab-devices .lab-field+.lab-field{margin-top:10px}
+.lab-save{display:flex;gap:12px;align-items:end;border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+.lab-save>.lab-field:first-child{flex:0 1 180px}
+.lab-save .lab-reason{flex:1}
+#lab-message{color:var(--green);margin-top:10px}
+.lab-audit li{border-bottom:1px solid var(--line);padding:14px 0}
+.lab-audit li>div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lab-audit time{font-size:var(--t-xs);color:var(--muted)}
+.lab-json{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lab-empty{padding:12px 0;color:var(--muted)}
+.lab-learning-chart{display:block;width:100%;max-height:340px}
+.lab-grid path{stroke:var(--line);stroke-width:1}
+.lab-learning-chart text{font-family:var(--font);font-size:12px;fill:var(--muted)}
+.lab-series{stroke-width:2.5;fill:none;stroke:var(--green)}
+.lab-series circle{fill:var(--green);stroke:var(--surface);stroke-width:1.5}
+.lab-series.ap{stroke:var(--yellow-ink)}
+.lab-series.ap circle{fill:var(--yellow-ink)}
+.lab-series .lab-errorbar{stroke-width:6;opacity:.25}
+.lab-chart-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:var(--t-sm);margin-top:18px}
+.lab-chart-legend .auroc{color:var(--green)}
+.lab-chart-legend .ap{color:var(--yellow-ink)}
+.lab-segments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lab-segment{padding:18px;margin:0}
+.lab-segment dl{margin-top:14px}
+.lab-segment dl>div{border-top:1px solid var(--hair);padding:8px 0}
+.lab-segment dt{font-size:var(--t-xs);color:var(--muted)}
+.lab-segment dd{font-size:var(--t-md);font-weight:600}
+.lab-segment dd small{display:block;font-size:var(--t-xs);font-weight:400}
+.lab-chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;counter-reset:trace}
+.lab-chain>li{border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0;background:var(--surface-2)}
+.lab-chain>li>.part-no{float:left;margin-right:9px}
+.lab-chain h3{margin-bottom:16px;min-height:24px}
+.lab-placement{font-size:var(--t-xs)}
+.lab-placement li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;flex-wrap:wrap}
+.lab-placement strong{font-weight:500}
+.lab-seconds{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:20px 0}
+.lab-seconds span{display:block;height:15px;border-radius:3px;background:var(--sand-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.lab-seconds .moving{background:var(--green-2)}
+.lab-seconds .fall{background:var(--red)}
+.lab-seconds .unknown{background:var(--gray)}
+.lab-compact>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:var(--t-sm);border-bottom:1px solid var(--line)}
+.lab-compact dt{color:var(--muted)}
+.lab-compact dd{font-variant-numeric:tabular-nums}
+.lab-minute-code{display:block;margin-top:12px;word-break:break-all}
+.lab-findings li{font-size:var(--t-sm);margin:10px 0;display:grid;gap:5px}
+.lab-card{display:grid;gap:8px;margin:10px 0;font-size:var(--t-sm)}
+#lab-trace-time{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+#lab-trace-time label{display:grid;gap:4px;font-size:var(--t-sm)}
+#lab-trace-time input{width:110px}
+/* 기술 시연 기본 시각 · 카드 생긴 시각 고르기 · 누적 학습 판정 */
+.lab-focus{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+.lab-focus>.tag{font-size:var(--t-sm);color:var(--ink-2);font-weight:600}
+.lab-hours{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:var(--t-xs);color:var(--muted)}
+.lab-hours button{min-height:32px;padding:0 10px;font-size:var(--t-xs)}
+.lab-hours [aria-pressed=true]{color:var(--green);border-color:var(--green);background:var(--green-soft);font-weight:700}
+.lab-verdict{margin-top:10px;padding:10px 14px;border-left:3px solid var(--yellow);background:var(--yellow-wash);font-size:var(--t-sm);color:var(--ink-2)}
+.lab-verdict strong{color:var(--ink)}
+@media(max-width:720px){.lab-hours button{min-height:44px}.lab-verdict{font-size:var(--t-xs)}}
+.mobile .mnav{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1100px){.lab-devices,.lab-segments{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.lab-page{padding:18px 16px 100px}.lab-page .page-head{display:grid;gap:14px}.lab-page h1{font-size:var(--t-2xl)}.lab-house{max-width:none;width:100%}.lab-tabs{gap:4px}.lab-tabs button{padding:8px 6px;font-size:var(--t-sm)}.lab-panel{padding:16px}.lab-fields,.lab-devices,.lab-segments,.lab-chain,.lab-json{grid-template-columns:minmax(0,1fr)}.lab-preview{padding:16px;display:block}.lab-color-count{margin-top:12px;gap:6px;font-size:var(--t-sm)}.lab-section-head{display:block}.lab-section-head>a,.lab-section-head>form{margin-top:12px}.lab-save{display:grid}.lab-save>.lab-field:first-child{flex:auto}.lab-presets{gap:5px}.lab-presets button{flex:1;padding:8px;white-space:normal}.lab-notice{font-size:var(--t-xs)}.lab-chart-legend{gap:10px;font-size:var(--t-xs)}.lab-learning-chart{min-height:190px}.lab-segment dl{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.lab-chain>li{padding:16px}.lab-placement{font-size:var(--t-sm)}}
+/* ── 기술 흐름 한눈 그림(2b): 기기 → 1초 → 1분 → 시간 줄 → 판단 → 카드. 색·길이는 tokens.css 값만 ── */
+.lab-flow{margin:16px 0 12px;padding:20px 12px 12px;border:1px solid var(--hair);border-radius:var(--radius);background:var(--surface-2)}
+.lab-flow svg{display:block;max-width:100%;height:auto;margin:0 auto;overflow:visible}
+.lab-flow text{font-family:var(--font)}
+.lf-tile{fill:var(--surface);stroke:var(--line-2);stroke-width:1;transition:stroke var(--dur-fast) var(--ease-out)}
+.lf-node:hover .lf-tile{stroke:var(--green)}
+.lf-glyph{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lf-cells rect{fill:var(--sand-2);stroke:none}
+.lf-glyph .on{fill:var(--green-3);stroke:none}
+.lf-glyph .band{fill:var(--band);stroke:none}
+.lf-glyph .alert{fill:var(--red);stroke:none}
+.lf-node.calm .alert{display:none}
+.lf-glyph .mark{stroke:var(--green);stroke-width:3}
+.lf-node.red .mark{stroke:var(--red)}
+.lf-node.yellow .mark{stroke:var(--yellow)}
+.lf-node.gray .mark{stroke:var(--gray)}
+.lf-node.red .lf-tile{fill:var(--red-wash);stroke:var(--red-soft)}
+.lf-node.yellow .lf-tile{fill:var(--yellow-wash);stroke:var(--yellow-soft)}
+.lf-node.gray .lf-tile{fill:var(--gray-wash);stroke:var(--gray-soft)}
+.lf-name{font-size:13px;font-weight:600;fill:var(--ink)}
+.lf-value{font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.lf-link path{fill:none;stroke:var(--line-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* 차례 번호(CSP 가 style 속성을 막아 data-i 로 준다) */
+.lab-flow [data-i="1"]{--i:0}.lab-flow [data-i="2"]{--i:1}.lab-flow [data-i="3"]{--i:2}.lab-flow [data-i="4"]{--i:3}.lab-flow [data-i="5"]{--i:4}.lab-flow [data-i="6"]{--i:5}
+.lab-flow.draw .lf-node{animation:lf-in var(--dur-slow) var(--ease-out) both;animation-delay:calc(var(--i) * var(--stagger) * 2)}
+.lab-flow.draw .lf-link path:first-child{stroke-dasharray:1;animation:lf-draw var(--dur-slow) var(--ease-out) both;animation-delay:calc(var(--i) * var(--stagger) * 2 + var(--stagger))}
+.lab-flow.draw .lf-tip{animation:lf-fade var(--dur) var(--ease-out) both;animation-delay:calc(var(--i) * var(--stagger) * 2 + var(--dur-slow))}
+@keyframes lf-in{from{opacity:0;transform:translateY(6px)}}
+@keyframes lf-draw{from{stroke-dashoffset:1}}
+@keyframes lf-fade{from{opacity:0}}
+@media (prefers-reduced-motion: reduce){.lab-flow.draw *{animation:none}}
+/* 그림의 칸에 마우스를 올리면 아래 같은 번호 칸이 초록 테두리로 */
+.lab-chain>li{transition:border-color var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)}
+.lab-panel:has(.lf-node[data-i="1"]:hover) .lab-chain>li:nth-child(1),.lab-panel:has(.lf-node[data-i="2"]:hover) .lab-chain>li:nth-child(2),.lab-panel:has(.lf-node[data-i="3"]:hover) .lab-chain>li:nth-child(3),.lab-panel:has(.lf-node[data-i="4"]:hover) .lab-chain>li:nth-child(4),.lab-panel:has(.lf-node[data-i="5"]:hover) .lab-chain>li:nth-child(5),.lab-panel:has(.lf-node[data-i="6"]:hover) .lab-chain>li:nth-child(6){border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+/* 접힘(앱 전체와 같은 세모) · 방별 기기 수 · 초 슬롯 색 풀이 */
+.lab-more{margin-top:6px}
+.lab-more>summary{font-size:var(--t-xs);font-weight:600;color:var(--ink-2)}
+.lab-more>.hint{margin:0 0 6px 12px}
+.lab-rooms{display:flex;flex-wrap:wrap;gap:6px;clear:both}
+.lab-rooms span{padding:3px 9px;border-radius:99px;background:var(--sand);font-size:var(--t-xs);color:var(--ink-2)}
+.lab-rooms b{font-weight:600;color:var(--ink)}
+.lab-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.lab-key i{width:10px;height:10px;border-radius:3px;background:var(--sand-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.lab-key i:not(:first-child){margin-left:6px}
+.lab-key .moving{background:var(--green-2)}
+.lab-key .fall{background:var(--red)}
+.lab-key .unknown{background:var(--gray)}
+.lab-key em{margin-left:auto;font-style:normal}
