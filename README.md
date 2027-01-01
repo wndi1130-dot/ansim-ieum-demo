@@ -71,6 +71,6 @@ flowchart LR
 
 ## 라이선스와 글꼴
 
-저장소 전체 라이선스는 아직 정하지 않았음. `static/fonts/`의 RadarSans 글꼴은 Pretendard에서 파생한 글꼴이라 SIL Open Font License 1.1(`static/fonts/OFL.txt`)을 따름. `static/vendor/anatomy/`의 집 모형 렌더링 키트는 MIT 라이선스(`static/vendor/anatomy/LICENSE`)임.
+코드는 [MIT 라이선스](LICENSE)를 따름. `static/fonts/`의 RadarSans 글꼴은 Pretendard에서 파생한 글꼴이라 SIL Open Font License 1.1(`static/fonts/OFL.txt`)을 따름. `static/vendor/anatomy/`의 집 모형 렌더링 키트는 MIT 라이선스(`static/vendor/anatomy/LICENSE`)임.
 
 <sub>[귀제비](https://wndi1130-dot.github.io/)가 만들었음</sub>

@@ -71,6 +71,6 @@ The detection engine only reads data observed up to the current moment. It never
 
 ## License and fonts
 
-I haven't picked a license for the repository as a whole yet. The RadarSans font in `static/fonts/` is derived from Pretendard and is under the SIL Open Font License 1.1 (`static/fonts/OFL.txt`). The house-model rendering kit in `static/vendor/anatomy/` is under the MIT License (`static/vendor/anatomy/LICENSE`).
+The code is under the [MIT License](LICENSE). The RadarSans font in `static/fonts/` is derived from Pretendard and is under the SIL Open Font License 1.1 (`static/fonts/OFL.txt`). The house-model rendering kit in `static/vendor/anatomy/` is under the MIT License (`static/vendor/anatomy/LICENSE`).
 
 <sub>Made by [Gwijebi](https://wndi1130-dot.github.io/).</sub>
